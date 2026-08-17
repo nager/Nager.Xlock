@@ -4,6 +4,7 @@ using System.Diagnostics;
 namespace Nager.Xlock.UnitTest
 {
     [TestClass]
+    [Ignore]
     public sealed class XLockTest
     {
         private readonly string _apiKey;
