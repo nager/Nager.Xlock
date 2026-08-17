@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Nager.Xlock.UnitTest/Nager.Xlock.UnitTest.csproj" />
+  <Project Path="Nager.Xlock/Nager.Xlock.csproj" />
+</Solution>
