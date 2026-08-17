@@ -1,0 +1,55 @@
+name: Build, Test & Publish
+
+on:
+  push:
+    paths:
+    - 'src/**'
+    - '.github/workflows/**'
+    branches: [ main ]
+  pull_request:
+    paths:
+    - 'src/**'
+    branches: [ main ]
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+    
+    env:
+      WORKING_DIRECTORY: src/
+      PROJECT_PATH: 'Nager.Xlock/Nager.Xlock.csproj' 
+    
+    permissions:
+      id-token: write
+
+    steps:
+    - uses: actions/checkout@v6
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v5
+      with:
+        dotnet-version: 10.0.x
+    - name: Restore dependencies
+      working-directory: ${{env.WORKING_DIRECTORY}}
+      run: dotnet restore
+    - name: Build
+      working-directory: ${{env.WORKING_DIRECTORY}}
+      run: dotnet build --configuration Release --no-restore
+    - name: Test
+      working-directory: ${{env.WORKING_DIRECTORY}}
+      run: |
+        dotnet test --configuration Release --no-restore --no-build --verbosity normal
+    - name: Build project and generate NuGet package
+      working-directory: ${{env.WORKING_DIRECTORY}}
+      run: |
+        dotnet pack --configuration Release --output $GITHUB_WORKSPACE/out ${{env.PROJECT_PATH}}
+    - name: NuGet login
+      uses: NuGet/login@v1
+      id: login
+      with:
+        user: ${{secrets.NUGET_USER}}
+    - name: Push NuGet package
+      if: github.event_name != 'pull_request'
+      run: |
+        cd $GITHUB_WORKSPACE/out
+        dotnet nuget push *.nupkg --source https://api.nuget.org/v3/index.json --api-key ${{steps.login.outputs.NUGET_API_KEY}} --skip-duplicate --no-symbols
