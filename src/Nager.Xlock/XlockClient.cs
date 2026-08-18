@@ -7,11 +7,21 @@ using System.Net.Http.Json;
 
 namespace Nager.Xlock
 {
+    /// <summary>
+    /// Xlock Client
+    /// </summary>
     public class XlockClient
     {
         private readonly ILogger<XlockClient> _logger;
         private readonly HttpClient _httpClient;
 
+        /// <summary>
+        /// Xlock Client
+        /// </summary>
+        /// <param name="httpClient"></param>
+        /// <param name="apiKey"></param>
+        /// <param name="apiEndpoint"></param>
+        /// <param name="logger"></param>
         public XlockClient(
             HttpClient httpClient,
             string apiKey,
@@ -33,6 +43,12 @@ namespace Nager.Xlock
             return new FormUrlEncodedContent(dictionary);
         }
 
+        /// <summary>
+        /// Returns all locks the requesting user has access to
+        /// </summary>
+        /// <param name="page"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
         public async Task<XlockResponse<Models.Lock[]>> GetLocksAsync(
             int page = 0,
             CancellationToken cancellationToken = default)
@@ -102,6 +118,15 @@ namespace Nager.Xlock
             };
         }
 
+        /// <summary>
+        /// Creates a PIN valid inside time range
+        /// </summary>
+        /// <param name="lockId"></param>
+        /// <param name="pinRequestIdentifier">Descriptive name of PIN entry</param>
+        /// <param name="startTime"></param>
+        /// <param name="endTime"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
         public async Task<PinInfo?> CreateTimeRangePinAsync(
             string lockId,
             string pinRequestIdentifier,
@@ -151,6 +176,13 @@ namespace Nager.Xlock
             return null;
         }
 
+        /// <summary>
+        /// Creates a PIN valid One-Time
+        /// </summary>
+        /// <param name="lockId"></param>
+        /// <param name="pinRequestIdentifier">Descriptive name of PIN entry</param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
         public async Task<PinInfo?> CreateOneTimePinAsync(
             string lockId,
             string pinRequestIdentifier,
@@ -193,6 +225,12 @@ namespace Nager.Xlock
             return null;
         }
 
+        /// <summary>
+        /// Get PINs of the given lock
+        /// </summary>
+        /// <param name="lockId"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
         public async Task<PinInfo[]?> GetPinsAsync(
             string lockId,
             CancellationToken cancellationToken = default)
@@ -231,6 +269,13 @@ namespace Nager.Xlock
             return null;
         }
 
+        /// <summary>
+        /// Remove a PIN from the given lock
+        /// </summary>
+        /// <param name="lockId"></param>
+        /// <param name="pin"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
         public async Task<XlockResponse<PinInfo[]>> RemovePinAsync(
             string lockId,
             string pin,
@@ -299,6 +344,16 @@ namespace Nager.Xlock
             };
         }
 
+        /// <summary>
+        /// Add a PIN to the given lock
+        /// </summary>
+        /// <param name="lockId"></param>
+        /// <param name="pin"></param>
+        /// <param name="customerName"></param>
+        /// <param name="startTime"></param>
+        /// <param name="endTime"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
         public async Task<XlockResponse<PinInfo[]>> AddCustomPinAsync(
             string lockId,
             string pin,
@@ -388,6 +443,14 @@ namespace Nager.Xlock
             };
         }
 
+        /// <summary>
+        /// Get the logs of the given lock
+        /// </summary>
+        /// <param name="lockId"></param>
+        /// <param name="startTime"></param>
+        /// <param name="endTime"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
         public async Task<XlockResponse<LockRecord[]>> GetLockLogsAsync(
             string lockId,
             DateTime? startTime = null,
