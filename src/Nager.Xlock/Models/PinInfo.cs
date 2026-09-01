@@ -11,5 +11,35 @@
         public string TypeDescription { get; set; } = string.Empty;
         public int Type { get; set; }
         public string Value { get; set; } = string.Empty;
+
+        public DateTimeOffset? StartDateTime
+        {
+            get
+            {
+                try
+                {
+                    return DateTimeOffset.FromUnixTimeMilliseconds(this.StartDate);
+                }
+                catch (ArgumentOutOfRangeException)
+                {
+                    return null;
+                }
+            }
+        }
+
+        public DateTimeOffset? EndDateTime
+        {
+            get
+            {
+                try
+                {
+                    return DateTimeOffset.FromUnixTimeMilliseconds(this.EndDate);
+                }
+                catch (ArgumentOutOfRangeException)
+                {
+                    return null;
+                }
+            }
+        }
     }
 }

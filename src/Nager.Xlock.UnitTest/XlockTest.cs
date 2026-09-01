@@ -79,5 +79,31 @@ namespace Nager.Xlock.UnitTest
                 Trace.WriteLine($"{timestamp.LocalDateTime:yyyy-MM-dd HH:mm} {lockRecord.Name} {lockRecord.Password} {lockRecord.RecordType} ElectricQuantity:{lockRecord.ElectricQuantity}");
             }
         }
+
+        [TestMethod]
+        public async Task GetPins()
+        {
+            var loggerMock = LoggerHelper.GetLogger<XlockClient>();
+            using var httpClient = new HttpClient();
+
+            var client = new XlockClient(httpClient, this._apiKey, logger: loggerMock.Object);
+
+            var pinInfos = await client.GetPinsAsync(this._xlockDeviceId);
+            if (pinInfos is null)
+            {
+                Assert.Fail("pinInfos is null");
+                return;
+            }
+
+            foreach (var pinInfo in pinInfos)
+            {
+                if (pinInfo.EndDateTime < DateTime.UtcNow)
+                {
+
+                }
+            }
+
+            Assert.IsNotNull(pinInfos);
+        }
     }
 }
