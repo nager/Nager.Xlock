@@ -349,7 +349,7 @@ namespace Nager.Xlock
         /// </summary>
         /// <param name="lockId"></param>
         /// <param name="pin"></param>
-        /// <param name="customerName"></param>
+        /// <param name="name"></param>
         /// <param name="startTime"></param>
         /// <param name="endTime"></param>
         /// <param name="cancellationToken"></param>
@@ -357,7 +357,7 @@ namespace Nager.Xlock
         public async Task<XlockResponse<PinInfo[]>> AddCustomPinAsync(
             string lockId,
             string pin,
-            string customerName,
+            string name,
             DateTime startTime,
             DateTime endTime,
             CancellationToken cancellationToken = default)
@@ -370,7 +370,7 @@ namespace Nager.Xlock
                 LockId = lockId,
                 Operation = "0",
                 Pin = pin,
-                Name = customerName,
+                Name = name,
                 StartTime = startTimeUnixTimestamp.ToString(),
                 EndTime = endTimeUnixTimestamp.ToString()
             };
