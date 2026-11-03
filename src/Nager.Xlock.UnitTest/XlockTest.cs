@@ -27,7 +27,39 @@ namespace Nager.Xlock.UnitTest
             var client = new XlockClient(httpClient, this._apiKey, logger: xlockClientLoggerMock.Object);
             var response = await client.GetLocksAsync(page: 0);
 
+            var xx = await client.GetPinsAsync(response.Data[1].Key);
+
             Assert.IsNotNull(response);
+        }
+
+        [TestMethod]
+        public async Task Test_Add_Remove_Pin()
+        {
+            var xlockClientLoggerMock = LoggerHelper.GetLogger<XlockClient>();
+            var httpClientLoggerMock = LoggerHelper.GetLogger<HttpClient>();
+
+            using var httpClient = new HttpClient(new LoggingHandler(httpClientLoggerMock.Object, new HttpClientHandler()));
+
+            var client = new XlockClient(httpClient, this._apiKey, logger: xlockClientLoggerMock.Object);
+            //var response = await client.GetLocksAsync(page: 0);
+
+            var xlockId = "Ik3fh8N3VwwdIp65w0ZP";
+            var testPin = "1234567";
+            var startDate = DateTime.UtcNow.AddDays(1);
+            var endDate = DateTime.UtcNow.AddDays(2);
+
+            var addResponse = await client.AddCustomPinAsync(xlockId, testPin, "nagertest", startDate, endDate);
+            if (addResponse.Status == Models.XlockResponseStatus.TemporaryError)
+            {
+                //retry
+            }
+
+            var pins = await client.GetPinsAsync(xlockId);
+
+            foreach(var pinInfo in pins)
+            {
+                var xlockResponseRemove = await client.RemovePinAsync(xlockId, testPin);
+            }
         }
 
         [TestMethod]

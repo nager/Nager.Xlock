@@ -434,12 +434,14 @@ namespace Nager.Xlock
                 }
             }
 
-            this._logger.LogError($"{nameof(AddCustomPinAsync)} - {response.StatusCode}");
+            var textResponse = await response.Content.ReadAsStringAsync();
+
+            this._logger.LogError($"{nameof(AddCustomPinAsync)} - {response.StatusCode} {textResponse}");
 
             return new XlockResponse<PinInfo[]>
             {
                 Status = XlockResponseStatus.TemporaryError,
-                StatusMessage = "Unknown failure",
+                StatusMessage = $"Unknown failure {textResponse}",
             };
         }
 
